@@ -22,7 +22,14 @@ class YouTubeDownloaderService:
         ydl_opts = {
             'format': res_format,
             'outtmpl': os.path.join(self.download_path, '%(title)s.%(ext)s'),
-            # Removemos a opção de merge_output_format para não forçar o uso do FFmpeg
+            'merge_output_format': 'mp4',
+            # 🔑 Força o yt-dlp a usar clientes alternativos (como o da versão de iOS/Android)
+            # que raramente pedem verificação de bot
+            'extractor_args': {
+                'youtube': {
+                    'player_client': ['ios', 'android', 'web_embedded']
+                }
+            }
         }
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
